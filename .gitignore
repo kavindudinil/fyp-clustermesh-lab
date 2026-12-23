@@ -1,0 +1,33 @@
+﻿# Secrets, PKI private keys, and cluster credentials
+*.key
+*.pem
+*.p12
+*.jks
+*.srl
+*kubeconfig*
+*.kubeconfig
+step4-*.conf
+.env
+.env.*
+!.env.example
+
+# Build outputs & dependencies
+node_modules/
+.next/
+out/
+target/
+build/
+dist/
+
+# Raw lab evidence dumps (keep schemas/docs, ignore bulk run bundles)
+step*-evidence/
+evidence-runs/
+*.jsonl
+*.tar.gz
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
