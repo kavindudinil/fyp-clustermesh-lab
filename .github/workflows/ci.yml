@@ -1,0 +1,237 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    outputs:
+      orchestrator: ${{ steps.detect.outputs.orchestrator }}
+      dashboard: ${{ steps.detect.outputs.dashboard }}
+      infra: ${{ steps.detect.outputs.infra }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute changed paths
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          run_all=false
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            run_all=true
+          elif [ "$EVENT_NAME" = "pull_request" ]; then
+            CHANGED="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+          elif [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            run_all=true
+          else
+            CHANGED="$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA")"
+          fi
+
+          if [ "$run_all" = "true" ] || printf '%s\n' "${CHANGED:-}" | grep -q '^\.github/workflows/ci\.yml$'; then
+            orch=false; dash=false; infra=false
+            [ -f apps/orchestrator/pom.xml ] && orch=true
+            [ -f apps/dashboard/package.json ] && dash=true
+            [ -d infra ] && infra=true
+          else
+            orch=false; dash=false; infra=false
+            printf '%s\n' "$CHANGED" | grep -q '^apps/orchestrator/' && [ -f apps/orchestrator/pom.xml ] && orch=true
+            printf '%s\n' "$CHANGED" | grep -q '^apps/dashboard/' && [ -f apps/dashboard/package.json ] && dash=true
+            printf '%s\n' "$CHANGED" | grep -q '^infra/' && infra=true
+          fi
+
+          echo "orchestrator=$orch" >> "$GITHUB_OUTPUT"
+          echo "dashboard=$dash" >> "$GITHUB_OUTPUT"
+          echo "infra=$infra" >> "$GITHUB_OUTPUT"
+          echo "Detected: orchestrator=$orch dashboard=$dash infra=$infra"
+
+  orchestrator-ci:
+    name: Orchestrator (Maven test)
+    needs: changes
+    if: needs.changes.outputs.orchestrator == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/orchestrator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run Maven tests
+        run: mvn -B test
+
+  dashboard-ci:
+    name: Dashboard (lint & build)
+    needs: changes
+    if: needs.changes.outputs.dashboard == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/dashboard/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+
+  infra-lint:
+    name: Infra scripts & K8s YAML lint
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell scripts
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          scripts=(infra/scripts/*.sh)
+          if [ ${#scripts[@]} -eq 0 ]; then
+            echo "No scripts found in infra/scripts — skipping."
+            exit 0
+          fi
+          for s in "${scripts[@]}"; do
+            echo "Checking $s"
+            bash -n "$s"
+          done
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck -S error "${scripts[@]}"
+          fi
+      - name: Validate Kubernetes YAML manifests
+        run: |
+          set -euo pipefail
+          if [ ! -d infra/k8s ]; then
+            echo "No infra/k8s directory yet — skipping."
+            exit 0
+          fi
+          mapfile -t manifests < <(find infra/k8s -type f \( -name '*.yml' -o -name '*.yaml' \))
+          if [ ${#manifests[@]} -eq 0 ]; then
+            echo "No YAML manifests in infra/k8s yet — skipping."
+            exit 0
+          fi
+          command -v yamllint >/dev/null 2>&1 || sudo apt-get update -qq && sudo apt-get install -y yamllint
+          yamllint -d "{extends: relaxed, rules: {line-length: disable}}" "${manifests[@]}"
+
+  publish-orchestrator:
+    name: Publish fyp-orchestrator (linux/amd64)
+    needs: [changes, orchestrator-ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.changes.outputs.orchestrator == 'true' && needs.orchestrator-ci.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve lowercase image name
+        id: meta
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          OWNER="$(echo "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')"
+          echo "image=ghcr.io/${OWNER}/fyp-orchestrator" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build & push linux/amd64 image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/orchestrator
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.image }}:${{ github.sha }}
+          cache-from: type=gha,scope=orchestrator
+          cache-to: type=gha,mode=max,scope=orchestrator
+      - name: Record digest in job summary
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          SHA: ${{ github.sha }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### Published Orchestrator Image"
+            echo "- Tag: \`${IMAGE}:${SHA}\`"
+            echo "- Digest: \`${IMAGE}@${DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish-dashboard:
+    name: Publish fyp-dashboard (linux/amd64)
+    needs: [changes, dashboard-ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.changes.outputs.dashboard == 'true' && needs.dashboard-ci.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve lowercase image name
+        id: meta
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          OWNER="$(echo "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')"
+          echo "image=ghcr.io/${OWNER}/fyp-dashboard" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build & push linux/amd64 image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/dashboard
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.image }}:${{ github.sha }}
+          cache-from: type=gha,scope=dashboard
+          cache-to: type=gha,mode=max,scope=dashboard
+      - name: Record digest in job summary
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          SHA: ${{ github.sha }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### Published Dashboard Image"
+            echo "- Tag: \`${IMAGE}:${SHA}\`"
+            echo "- Digest: \`${IMAGE}@${DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
