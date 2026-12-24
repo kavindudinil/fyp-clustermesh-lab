@@ -21,6 +21,7 @@ jobs:
     outputs:
       orchestrator: ${{ steps.detect.outputs.orchestrator }}
       dashboard: ${{ steps.detect.outputs.dashboard }}
+      fallback_client: ${{ steps.detect.outputs.fallback_client }}
       infra: ${{ steps.detect.outputs.infra }}
     steps:
       - uses: actions/checkout@v4
@@ -50,21 +51,24 @@ jobs:
           fi
 
           if [ "$run_all" = "true" ] || printf '%s\n' "${CHANGED:-}" | grep -q '^\.github/workflows/ci\.yml$'; then
-            orch=false; dash=false; infra=false
+            orch=false; dash=false; fb=false; infra=false
             [ -f apps/orchestrator/pom.xml ] && orch=true
             [ -f apps/dashboard/package.json ] && dash=true
-            [ -d infra ] && infra=true
+            [ -f apps/fallback-client/go.mod ] && fb=true
+            ([ -d infra ] || [ -d scripts ]) && infra=true
           else
-            orch=false; dash=false; infra=false
+            orch=false; dash=false; fb=false; infra=false
             printf '%s\n' "$CHANGED" | grep -q '^apps/orchestrator/' && [ -f apps/orchestrator/pom.xml ] && orch=true
             printf '%s\n' "$CHANGED" | grep -q '^apps/dashboard/' && [ -f apps/dashboard/package.json ] && dash=true
-            printf '%s\n' "$CHANGED" | grep -q '^infra/' && infra=true
+            printf '%s\n' "$CHANGED" | grep -q '^apps/fallback-client/' && [ -f apps/fallback-client/go.mod ] && fb=true
+            printf '%s\n' "$CHANGED" | grep -Eq '^(infra|scripts)/' && infra=true
           fi
 
           echo "orchestrator=$orch" >> "$GITHUB_OUTPUT"
           echo "dashboard=$dash" >> "$GITHUB_OUTPUT"
+          echo "fallback_client=$fb" >> "$GITHUB_OUTPUT"
           echo "infra=$infra" >> "$GITHUB_OUTPUT"
-          echo "Detected: orchestrator=$orch dashboard=$dash infra=$infra"
+          echo "Detected: orchestrator=$orch dashboard=$dash fallback_client=$fb infra=$infra"
 
   orchestrator-ci:
     name: Orchestrator (Maven test)
@@ -108,6 +112,31 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run build
 
+  fallback-client-ci:
+    name: Fallback Client (Go vet, -race test & build)
+    needs: changes
+    if: needs.changes.outputs.fallback_client == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/fallback-client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/fallback-client/go.mod
+          cache: false
+      - name: Go vet
+        run: go vet ./...
+      - name: Go unit tests with race detector
+        run: go test -v -race -count=1 ./...
+      - name: Verify static linux/amd64 build
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -trimpath -ldflags="-s -w" -o /tmp/fallback-client ./cmd/fallback-client
+
   infra-lint:
     name: Infra scripts & K8s YAML lint
     needs: changes
@@ -119,9 +148,9 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          scripts=(infra/scripts/*.sh)
+          scripts=(infra/scripts/*.sh scripts/*.sh)
           if [ ${#scripts[@]} -eq 0 ]; then
-            echo "No scripts found in infra/scripts — skipping."
+            echo "No shell scripts found -- skipping."
             exit 0
           fi
           for s in "${scripts[@]}"; do
@@ -135,15 +164,15 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -d infra/k8s ]; then
-            echo "No infra/k8s directory yet — skipping."
+            echo "No infra/k8s directory yet -- skipping."
             exit 0
           fi
           mapfile -t manifests < <(find infra/k8s -type f \( -name '*.yml' -o -name '*.yaml' \))
           if [ ${#manifests[@]} -eq 0 ]; then
-            echo "No YAML manifests in infra/k8s yet — skipping."
+            echo "No YAML manifests in infra/k8s yet -- skipping."
             exit 0
           fi
-          command -v yamllint >/dev/null 2>&1 || sudo apt-get update -qq && sudo apt-get install -y yamllint
+          command -v yamllint >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y yamllint)
           yamllint -d "{extends: relaxed, rules: {line-length: disable}}" "${manifests[@]}"
 
   publish-orchestrator:
@@ -232,6 +261,51 @@ jobs:
         run: |
           {
             echo "### Published Dashboard Image"
+            echo "- Tag: \`${IMAGE}:${SHA}\`"
+            echo "- Digest: \`${IMAGE}@${DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish-fallback-client:
+    name: Publish fyp-fallback-client (linux/amd64)
+    needs: [changes, fallback-client-ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.changes.outputs.fallback_client == 'true' && needs.fallback-client-ci.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve lowercase image name
+        id: meta
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          OWNER="$(echo "$REPO_OWNER" | tr '[:upper:]' '[:lower:]')"
+          echo "image=ghcr.io/${OWNER}/fyp-fallback-client" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build & push linux/amd64 image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/fallback-client
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.image }}:${{ github.sha }}
+          cache-from: type=gha,scope=fallback-client
+          cache-to: type=gha,mode=max,scope=fallback-client
+      - name: Record digest in job summary
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          SHA: ${{ github.sha }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### Published Fallback Client Image"
             echo "- Tag: \`${IMAGE}:${SHA}\`"
             echo "- Digest: \`${IMAGE}@${DIGEST}\`"
           } >> "$GITHUB_STEP_SUMMARY"
