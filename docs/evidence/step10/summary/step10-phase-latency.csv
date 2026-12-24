@@ -1,0 +1,17 @@
+policy,phase,n,p50_ms,p95_ms,p99_ms,max_ms,mean_ms
+native-single,pre_revocation,3001,10.014,18.455,29.586,133.952,11.279
+native-single,watcher_outage,2470,4.354,10.954,24.244,47.389,5.454
+native-single,core_outage,2350,4.347,10.915,23.334,47.389,5.393
+native-single,post_recovery,1729,9.258,13.654,21.257,160.43,9.989
+native-retry,pre_revocation,2999,9.935,18.677,32.595,144.238,11.653
+native-retry,watcher_outage,2028,114.32,129.514,144.43,188.141,116.015
+native-retry,core_outage,1931,114.327,129.253,144.43,188.141,116.548
+native-retry,post_recovery,2173,9.163,13.172,18.542,38.017,9.748
+cached-retry,pre_revocation,3001,10.033,18.932,29.102,113.058,11.31
+cached-retry,watcher_outage,2445,9.804,16.906,26.061,44.169,10.871
+cached-retry,core_outage,2327,9.807,16.491,25.828,41.035,10.839
+cached-retry,post_recovery,1754,9.341,14.022,21.94,62.352,10.036
+active-check,pre_revocation,2999,10.199,19.457,30.118,100.992,11.508
+active-check,watcher_outage,2470,5.537,7.168,10.742,31.68,5.815
+active-check,core_outage,2351,5.537,7.083,10.521,31.68,5.802
+active-check,post_recovery,1731,9.316,14.292,21.667,41.233,10.06
