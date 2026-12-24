@@ -1,0 +1,661 @@
+{
+  "audit": {
+    "trials": [
+      {
+        "trial_id": "trial-01",
+        "duration_s": 138.314,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 109,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-02",
+        "duration_s": 148.744,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 117,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-03",
+        "duration_s": 127.407,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 113,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-04",
+        "duration_s": 146.602,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 120,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-05",
+        "duration_s": 138.976,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 107,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-06",
+        "duration_s": 77.207,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 87,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-07",
+        "duration_s": 77.125,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 75,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-08",
+        "duration_s": 147.902,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 110,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-09",
+        "duration_s": 161.146,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 114,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      },
+      {
+        "trial_id": "trial-10",
+        "duration_s": 87.163,
+        "pre_cnt": 34,
+        "out_cnt": 0,
+        "post_cnt": 34,
+        "watcher_polls": 89,
+        "scrape_errors": 0,
+        "vip_missing": 0,
+        "counts_ok": true
+      }
+    ],
+    "all_counts_720": true,
+    "total_scrape_errors": 0,
+    "total_vip_missing": 0,
+    "all_success_tls_verified": true,
+    "bad_tls_rows": 0,
+    "total_outage_duration_s": 1250.586,
+    "mean_outage_duration_s": 125.059,
+    "min_outage_duration_s": 77.125,
+    "max_outage_duration_s": 161.146
+  },
+  "policy_summary": [
+    {
+      "policy": "native-single",
+      "total_ok": 4725,
+      "total_n": 7200,
+      "total_avail_pct": 65.625,
+      "watcher_outage_ok": 14,
+      "watcher_outage_n": 2470,
+      "watcher_outage_pct": 0.567,
+      "core_outage_ok": 0,
+      "core_outage_n": 2350,
+      "core_outage_pct_pooled": 0.0,
+      "core_avail_mean": 0.0,
+      "core_avail_sd": 0.0,
+      "core_avail_ci95_lo": 0.0,
+      "core_avail_ci95_hi": 0.0,
+      "core_p50_mean_ms": 4.362,
+      "core_p50_sd_ms": 0.157,
+      "core_p50_ci95_lo": 4.249,
+      "core_p50_ci95_hi": 4.474,
+      "core_p95_mean_ms": 10.919,
+      "core_p95_sd_ms": 1.5,
+      "core_p95_ci95_lo": 9.846,
+      "core_p95_ci95_hi": 11.992,
+      "core_pooled_p50_ms": 4.347,
+      "core_pooled_p95_ms": 10.915,
+      "core_pooled_p99_ms": 23.334,
+      "core_pooled_max_ms": 47.389,
+      "core_avg_attempts_mean": 1,
+      "core_1att_bypass_pct_mean": 0.0
+    },
+    {
+      "policy": "native-retry",
+      "total_ok": 5169,
+      "total_n": 7200,
+      "total_avail_pct": 71.792,
+      "watcher_outage_ok": 11,
+      "watcher_outage_n": 2028,
+      "watcher_outage_pct": 0.542,
+      "core_outage_ok": 0,
+      "core_outage_n": 1931,
+      "core_outage_pct_pooled": 0.0,
+      "core_avail_mean": 0.0,
+      "core_avail_sd": 0.0,
+      "core_avail_ci95_lo": 0.0,
+      "core_avail_ci95_hi": 0.0,
+      "core_p50_mean_ms": 114.344,
+      "core_p50_sd_ms": 0.42,
+      "core_p50_ci95_lo": 114.043,
+      "core_p50_ci95_hi": 114.644,
+      "core_p95_mean_ms": 129.243,
+      "core_p95_sd_ms": 2.982,
+      "core_p95_ci95_lo": 127.11,
+      "core_p95_ci95_hi": 131.376,
+      "core_pooled_p50_ms": 114.327,
+      "core_pooled_p95_ms": 129.253,
+      "core_pooled_p99_ms": 144.43,
+      "core_pooled_max_ms": 188.141,
+      "core_avg_attempts_mean": 3,
+      "core_1att_bypass_pct_mean": 0.0
+    },
+    {
+      "policy": "cached-retry",
+      "total_ok": 7200,
+      "total_n": 7200,
+      "total_avail_pct": 100.0,
+      "watcher_outage_ok": 2445,
+      "watcher_outage_n": 2445,
+      "watcher_outage_pct": 100.0,
+      "core_outage_ok": 2327,
+      "core_outage_n": 2327,
+      "core_outage_pct_pooled": 100.0,
+      "core_avail_mean": 100.0,
+      "core_avail_sd": 0.0,
+      "core_avail_ci95_lo": 100.0,
+      "core_avail_ci95_hi": 100.0,
+      "core_p50_mean_ms": 9.797,
+      "core_p50_sd_ms": 0.154,
+      "core_p50_ci95_lo": 9.686,
+      "core_p50_ci95_hi": 9.907,
+      "core_p95_mean_ms": 16.469,
+      "core_p95_sd_ms": 1.006,
+      "core_p95_ci95_lo": 15.749,
+      "core_p95_ci95_hi": 17.189,
+      "core_pooled_p50_ms": 9.807,
+      "core_pooled_p95_ms": 16.491,
+      "core_pooled_p99_ms": 25.828,
+      "core_pooled_max_ms": 41.035,
+      "core_avg_attempts_mean": 2,
+      "core_1att_bypass_pct_mean": 0.0
+    },
+    {
+      "policy": "active-check",
+      "total_ok": 7200,
+      "total_n": 7200,
+      "total_avail_pct": 100.0,
+      "watcher_outage_ok": 2470,
+      "watcher_outage_n": 2470,
+      "watcher_outage_pct": 100.0,
+      "core_outage_ok": 2351,
+      "core_outage_n": 2351,
+      "core_outage_pct_pooled": 100.0,
+      "core_avail_mean": 100.0,
+      "core_avail_sd": 0.0,
+      "core_avail_ci95_lo": 100.0,
+      "core_avail_ci95_hi": 100.0,
+      "core_p50_mean_ms": 5.537,
+      "core_p50_sd_ms": 0.074,
+      "core_p50_ci95_lo": 5.485,
+      "core_p50_ci95_hi": 5.59,
+      "core_p95_mean_ms": 7.046,
+      "core_p95_sd_ms": 0.452,
+      "core_p95_ci95_lo": 6.722,
+      "core_p95_ci95_hi": 7.369,
+      "core_pooled_p50_ms": 5.537,
+      "core_pooled_p95_ms": 7.083,
+      "core_pooled_p99_ms": 10.521,
+      "core_pooled_max_ms": 31.68,
+      "core_avg_attempts_mean": 1,
+      "core_1att_bypass_pct_mean": 100.0
+    }
+  ],
+  "paired_tests": [
+    {
+      "metric": "core_outage_pct",
+      "policy_a": "cached-retry",
+      "policy_b": "native-single",
+      "mean_diff_a_minus_b": 100.0,
+      "sd_diff": 0.0,
+      "ci95_lo": 100.0,
+      "ci95_hi": 100.0,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_outage_pct",
+      "policy_a": "cached-retry",
+      "policy_b": "native-retry",
+      "mean_diff_a_minus_b": 100.0,
+      "sd_diff": 0.0,
+      "ci95_lo": 100.0,
+      "ci95_hi": 100.0,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_outage_pct",
+      "policy_a": "active-check",
+      "policy_b": "native-single",
+      "mean_diff_a_minus_b": 100.0,
+      "sd_diff": 0.0,
+      "ci95_lo": 100.0,
+      "ci95_hi": 100.0,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_outage_pct",
+      "policy_a": "active-check",
+      "policy_b": "native-retry",
+      "mean_diff_a_minus_b": 100.0,
+      "sd_diff": 0.0,
+      "ci95_lo": 100.0,
+      "ci95_hi": 100.0,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_p50_ms",
+      "policy_a": "active-check",
+      "policy_b": "cached-retry",
+      "mean_diff_a_minus_b": -4.259,
+      "sd_diff": 0.177,
+      "ci95_lo": -4.386,
+      "ci95_hi": -4.133,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_p95_ms",
+      "policy_a": "active-check",
+      "policy_b": "cached-retry",
+      "mean_diff_a_minus_b": -9.423,
+      "sd_diff": 1.191,
+      "ci95_lo": -10.275,
+      "ci95_hi": -8.572,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_p50_ms",
+      "policy_a": "cached-retry",
+      "policy_b": "native-retry",
+      "mean_diff_a_minus_b": -104.547,
+      "sd_diff": 0.366,
+      "ci95_lo": -104.809,
+      "ci95_hi": -104.285,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_p50_ms",
+      "policy_a": "active-check",
+      "policy_b": "native-retry",
+      "mean_diff_a_minus_b": -108.806,
+      "sd_diff": 0.442,
+      "ci95_lo": -109.122,
+      "ci95_hi": -108.49,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_p95_ms",
+      "policy_a": "cached-retry",
+      "policy_b": "native-retry",
+      "mean_diff_a_minus_b": -112.774,
+      "sd_diff": 3.077,
+      "ci95_lo": -114.975,
+      "ci95_hi": -110.573,
+      "exact_perm_p_two_sided": 0.001953
+    },
+    {
+      "metric": "core_p95_ms",
+      "policy_a": "active-check",
+      "policy_b": "native-retry",
+      "mean_diff_a_minus_b": -122.197,
+      "sd_diff": 2.876,
+      "ci95_lo": -124.255,
+      "ci95_hi": -120.14,
+      "exact_perm_p_two_sided": 0.001953
+    }
+  ],
+  "phase_latency": [
+    {
+      "policy": "native-single",
+      "phase": "pre_revocation",
+      "n": 3001,
+      "p50_ms": 10.014,
+      "p95_ms": 18.455,
+      "p99_ms": 29.586,
+      "max_ms": 133.952,
+      "mean_ms": 11.279
+    },
+    {
+      "policy": "native-single",
+      "phase": "watcher_outage",
+      "n": 2470,
+      "p50_ms": 4.354,
+      "p95_ms": 10.954,
+      "p99_ms": 24.244,
+      "max_ms": 47.389,
+      "mean_ms": 5.454
+    },
+    {
+      "policy": "native-single",
+      "phase": "core_outage",
+      "n": 2350,
+      "p50_ms": 4.347,
+      "p95_ms": 10.915,
+      "p99_ms": 23.334,
+      "max_ms": 47.389,
+      "mean_ms": 5.393
+    },
+    {
+      "policy": "native-single",
+      "phase": "post_recovery",
+      "n": 1729,
+      "p50_ms": 9.258,
+      "p95_ms": 13.654,
+      "p99_ms": 21.257,
+      "max_ms": 160.43,
+      "mean_ms": 9.989
+    },
+    {
+      "policy": "native-retry",
+      "phase": "pre_revocation",
+      "n": 2999,
+      "p50_ms": 9.935,
+      "p95_ms": 18.677,
+      "p99_ms": 32.595,
+      "max_ms": 144.238,
+      "mean_ms": 11.653
+    },
+    {
+      "policy": "native-retry",
+      "phase": "watcher_outage",
+      "n": 2028,
+      "p50_ms": 114.32,
+      "p95_ms": 129.514,
+      "p99_ms": 144.43,
+      "max_ms": 188.141,
+      "mean_ms": 116.015
+    },
+    {
+      "policy": "native-retry",
+      "phase": "core_outage",
+      "n": 1931,
+      "p50_ms": 114.327,
+      "p95_ms": 129.253,
+      "p99_ms": 144.43,
+      "max_ms": 188.141,
+      "mean_ms": 116.548
+    },
+    {
+      "policy": "native-retry",
+      "phase": "post_recovery",
+      "n": 2173,
+      "p50_ms": 9.163,
+      "p95_ms": 13.172,
+      "p99_ms": 18.542,
+      "max_ms": 38.017,
+      "mean_ms": 9.748
+    },
+    {
+      "policy": "cached-retry",
+      "phase": "pre_revocation",
+      "n": 3001,
+      "p50_ms": 10.033,
+      "p95_ms": 18.932,
+      "p99_ms": 29.102,
+      "max_ms": 113.058,
+      "mean_ms": 11.31
+    },
+    {
+      "policy": "cached-retry",
+      "phase": "watcher_outage",
+      "n": 2445,
+      "p50_ms": 9.804,
+      "p95_ms": 16.906,
+      "p99_ms": 26.061,
+      "max_ms": 44.169,
+      "mean_ms": 10.871
+    },
+    {
+      "policy": "cached-retry",
+      "phase": "core_outage",
+      "n": 2327,
+      "p50_ms": 9.807,
+      "p95_ms": 16.491,
+      "p99_ms": 25.828,
+      "max_ms": 41.035,
+      "mean_ms": 10.839
+    },
+    {
+      "policy": "cached-retry",
+      "phase": "post_recovery",
+      "n": 1754,
+      "p50_ms": 9.341,
+      "p95_ms": 14.022,
+      "p99_ms": 21.94,
+      "max_ms": 62.352,
+      "mean_ms": 10.036
+    },
+    {
+      "policy": "active-check",
+      "phase": "pre_revocation",
+      "n": 2999,
+      "p50_ms": 10.199,
+      "p95_ms": 19.457,
+      "p99_ms": 30.118,
+      "max_ms": 100.992,
+      "mean_ms": 11.508
+    },
+    {
+      "policy": "active-check",
+      "phase": "watcher_outage",
+      "n": 2470,
+      "p50_ms": 5.537,
+      "p95_ms": 7.168,
+      "p99_ms": 10.742,
+      "max_ms": 31.68,
+      "mean_ms": 5.815
+    },
+    {
+      "policy": "active-check",
+      "phase": "core_outage",
+      "n": 2351,
+      "p50_ms": 5.537,
+      "p95_ms": 7.083,
+      "p99_ms": 10.521,
+      "max_ms": 31.68,
+      "mean_ms": 5.802
+    },
+    {
+      "policy": "active-check",
+      "phase": "post_recovery",
+      "n": 1731,
+      "p50_ms": 9.316,
+      "p95_ms": 14.292,
+      "p99_ms": 21.667,
+      "max_ms": 41.233,
+      "mean_ms": 10.06
+    }
+  ],
+  "cohorts": [
+    {
+      "policy": "native-single",
+      "cohort": "short_77_87s",
+      "n_trials": 3,
+      "core_avail_pct_mean": 0.0,
+      "core_p50_ms_mean": 4.438,
+      "core_p95_ms_mean": 10.869
+    },
+    {
+      "policy": "native-single",
+      "cohort": "long_127_161s",
+      "n_trials": 7,
+      "core_avail_pct_mean": 0.0,
+      "core_p50_ms_mean": 4.329,
+      "core_p95_ms_mean": 10.94
+    },
+    {
+      "policy": "native-retry",
+      "cohort": "short_77_87s",
+      "n_trials": 3,
+      "core_avail_pct_mean": 0.0,
+      "core_p50_ms_mean": 114.222,
+      "core_p95_ms_mean": 128.049
+    },
+    {
+      "policy": "native-retry",
+      "cohort": "long_127_161s",
+      "n_trials": 7,
+      "core_avail_pct_mean": 0.0,
+      "core_p50_ms_mean": 114.396,
+      "core_p95_ms_mean": 129.755
+    },
+    {
+      "policy": "cached-retry",
+      "cohort": "short_77_87s",
+      "n_trials": 3,
+      "core_avail_pct_mean": 100.0,
+      "core_p50_ms_mean": 9.751,
+      "core_p95_ms_mean": 16.028
+    },
+    {
+      "policy": "cached-retry",
+      "cohort": "long_127_161s",
+      "n_trials": 7,
+      "core_avail_pct_mean": 100.0,
+      "core_p50_ms_mean": 9.816,
+      "core_p95_ms_mean": 16.658
+    },
+    {
+      "policy": "active-check",
+      "cohort": "short_77_87s",
+      "n_trials": 3,
+      "core_avail_pct_mean": 100.0,
+      "core_p50_ms_mean": 5.527,
+      "core_p95_ms_mean": 6.985
+    },
+    {
+      "policy": "active-check",
+      "cohort": "long_127_161s",
+      "n_trials": 7,
+      "core_avail_pct_mean": 100.0,
+      "core_p50_ms_mean": 5.542,
+      "core_p95_ms_mean": 7.072
+    }
+  ],
+  "boundary_hits": {
+    "native-single": {
+      "start_2s": [
+        2,
+        40
+      ],
+      "end_4s": [
+        12,
+        80
+      ]
+    },
+    "native-retry": {
+      "start_2s": [
+        1,
+        31
+      ],
+      "end_4s": [
+        10,
+        66
+      ]
+    },
+    "cached-retry": {
+      "start_2s": [
+        38,
+        38
+      ],
+      "end_4s": [
+        80,
+        80
+      ]
+    },
+    "active-check": {
+      "start_2s": [
+        40,
+        40
+      ],
+      "end_4s": [
+        79,
+        79
+      ]
+    }
+  },
+  "error_taxonomy": {
+    "native-single": {
+      "connect_refused": 2475
+    },
+    "native-retry": {
+      "connect_refused": 2031
+    },
+    "cached-retry": {},
+    "active-check": {}
+  },
+  "skip_reasons": {
+    "native-single": {},
+    "native-retry": {},
+    "cached-retry": {},
+    "active-check": {}
+  },
+  "recovery_lags_summary": {
+    "cached-retry": {
+      "vs_watcher_s_mean": -0.173,
+      "vs_watcher_s_range": [
+        -1.754,
+        0.727
+      ],
+      "vs_ns_last_fail_s_mean": 0.583,
+      "vs_ns_last_fail_s_range": [
+        0.408,
+        0.887
+      ]
+    },
+    "active-check": {
+      "vs_watcher_s_mean": 0.121,
+      "vs_watcher_s_range": [
+        -1.65,
+        0.948
+      ],
+      "vs_ns_last_fail_s_mean": 0.877,
+      "vs_ns_last_fail_s_range": [
+        0.274,
+        1.474
+      ]
+    }
+  }
+}
