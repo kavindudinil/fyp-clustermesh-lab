@@ -1,0 +1,5 @@
+policy,total_ok,total_n,total_avail_pct,core_outage_ok,core_outage_n,core_outage_pct_pooled,core_avail_mean,core_avail_sd,core_avail_ci95_lo,core_avail_ci95_hi,core_p50_mean_ms,core_p50_ci95_lo,core_p50_ci95_hi,core_p95_mean_ms,core_p95_ci95_lo,core_p95_ci95_hi,core_pooled_p95_ms,core_pooled_p99_ms,core_pooled_max_ms,core_1att_bypass_pct_mean
+native-single,4673,7200,64.903,0,2403,0.0,0.0,0.0,0.0,0.0,4.273,4.202,4.345,10.018,9.594,10.443,10.399,20.492,37.553,0.0
+native-retry,5128,7200,71.222,0,1971,0.0,0.0,0.0,0.0,0.0,114.048,113.807,114.289,128.857,127.062,130.652,128.624,145.316,197.98,0.0
+cached-retry,7138,7200,99.139,2201,2262,97.303,97.315,0.429,97.008,97.622,9.779,9.648,9.909,21.194,18.807,23.58,22.189,1000.7,1001.257,0.0
+active-check,7199,7200,99.986,2397,2398,99.958,99.939,0.194,99.8,100.077,5.523,5.474,5.572,6.999,6.727,7.271,7.042,11.352,1000.449,99.94
