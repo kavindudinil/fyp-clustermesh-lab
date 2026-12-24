@@ -1,0 +1,11 @@
+metric,policy_a,policy_b,mean_diff_a_minus_b,sd_diff,ci95_lo,ci95_hi,exact_perm_p_two_sided
+core_outage_pct,cached-retry,native-single,97.315,0.429,97.008,97.622,0.001953
+core_outage_pct,cached-retry,native-retry,97.315,0.429,97.008,97.622,0.001953
+core_outage_pct,active-check,native-single,99.939,0.194,99.8,100.077,0.001953
+core_outage_pct,active-check,native-retry,99.939,0.194,99.8,100.077,0.001953
+core_outage_pct,active-check,cached-retry,2.624,0.381,2.351,2.897,0.001953
+core_p50_ms,active-check,cached-retry,-4.256,0.143,-4.358,-4.153,0.001953
+core_p95_ms,active-check,cached-retry,-14.195,3.256,-16.524,-11.866,0.001953
+core_p50_ms,cached-retry,native-retry,-104.269,0.373,-104.536,-104.002,0.001953
+core_p50_ms,active-check,native-retry,-108.525,0.353,-108.777,-108.272,0.001953
+core_p95_ms,active-check,native-retry,-121.859,2.628,-123.738,-119.979,0.001953
