@@ -1,4 +1,4 @@
-﻿# Secrets, PKI private keys, and cluster credentials
+# Secrets, PKI private keys, and cluster credentials
 *.key
 *.pem
 *.p12
@@ -31,3 +31,4 @@ Thumbs.db
 .idea/
 .vscode/
 *.iml
+/bin/

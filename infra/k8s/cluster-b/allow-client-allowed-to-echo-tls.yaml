@@ -1,0 +1,26 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-client-allowed-to-echo-tls
+  namespace: fyp-mesh
+spec:
+  endpointSelector:
+    matchLabels:
+      app: echo-tls
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.cilium.k8s.policy.cluster: cluster-a
+            io.kubernetes.pod.namespace: fyp-mesh
+            access: allowed
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
