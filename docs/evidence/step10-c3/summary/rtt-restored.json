@@ -1,0 +1,23 @@
+{
+  "phase": "restored",
+  "captured_utc": "2026-12-24T20:20:50.891Z",
+  "target_pod_ip": "10.20.1.101",
+  "samples": 30,
+  "tcp_rtt_ms": {
+    "mean": 0.83,
+    "p50": 0.471,
+    "p95": 2.994,
+    "min": 0.376,
+    "max": 7.484
+  },
+  "tls_handshake_ms": {
+    "mean": 6.471,
+    "p50": 6.042,
+    "p95": 8.16
+  },
+  "http_total_ms": {
+    "mean": 7.028,
+    "p50": 6.449,
+    "p95": 9.051
+  }
+}
