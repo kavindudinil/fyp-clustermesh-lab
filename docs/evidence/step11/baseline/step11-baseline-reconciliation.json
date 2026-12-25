@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "sent_count": 60,
+  "acked_count": 60,
+  "error_count": 0,
+  "consumed_unique_count": 60,
+  "consumed_total_rows": 60,
+  "duplicate_consumed_ids": [],
+  "missing_sent_not_acked": [],
+  "missing_acked_not_consumed": [],
+  "extra_consumed_not_sent": [],
+  "out_of_order_offsets": 0,
+  "ack_latency_ms": {
+    "p50": 3.09,
+    "p95": 4.753,
+    "p99": 693.533,
+    "max": 693.533
+  }
+}
