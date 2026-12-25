@@ -1,0 +1,57 @@
+﻿{
+    "run_id":  "rq3-trial-05",
+    "warm":  {
+                 "producer_role":  "warm",
+                 "scheduled_count":  30,
+                 "submitted_count":  30,
+                 "pre_submit_error_count":  0,
+                 "acked_count":  30,
+                 "delivery_error_count":  0,
+                 "consumed_unique_count":  30,
+                 "consumed_total_rows":  30,
+                 "duplicate_consumed_ids":  [
+
+                                            ],
+                 "submitted_timed_out_but_consumed_ids":  [
+
+                                                          ],
+                 "acked_not_consumed_ids":  [
+
+                                            ],
+                 "submitted_not_acked_ids":  [
+
+                                             ],
+                 "ack_latency_ms":  {
+                                        "p50":  3.027,
+                                        "p95":  4.79,
+                                        "max":  5.333
+                                    }
+             },
+    "fresh":  {
+                  "producer_role":  "fresh",
+                  "scheduled_count":  30,
+                  "submitted_count":  0,
+                  "pre_submit_error_count":  30,
+                  "acked_count":  0,
+                  "delivery_error_count":  0,
+                  "consumed_unique_count":  0,
+                  "consumed_total_rows":  0,
+                  "duplicate_consumed_ids":  [
+
+                                             ],
+                  "submitted_timed_out_but_consumed_ids":  [
+
+                                                           ],
+                  "acked_not_consumed_ids":  [
+
+                                             ],
+                  "submitted_not_acked_ids":  [
+
+                                              ],
+                  "ack_latency_ms":  {
+                                         "p50":  null,
+                                         "p95":  null,
+                                         "max":  null
+                                     }
+              }
+}

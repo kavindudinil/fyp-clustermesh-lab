@@ -1,0 +1,1 @@
+{"mode":"producer","role":"warm","run_id":"rq3-trial-10","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":2.843,"p95_ack_ms":6.327,"max_ack_ms":49.653,"duration_sec":29.003,"ledger":"/tmp/producer-rq3-trial-10-warm.jsonl"}

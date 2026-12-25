@@ -1,0 +1,11 @@
+{
+  "run_id": "rehearsal-01",
+  "revocation_status": "VERIFIED_ZERO",
+  "warm_ready_utc": "2026-12-25T09:53:41Z",
+  "revoked_zero_utc": "2026-12-25T09:57:13Z",
+  "trigger_utc": "2026-12-25T09:57:13Z",
+  "streams_done_utc": "2026-12-25T09:57:44Z",
+  "broker_nodeport_reachable": true,
+  "vip": "10.11.81.214:9094",
+  "broker_nodeport": "10.100.2.11:32095"
+}

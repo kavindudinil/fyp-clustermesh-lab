@@ -1,0 +1,207 @@
+nohup: ignoring input
+
+============================================================
+[2026-12-25T15:01:07Z] Starting rq3-trial-03
+============================================================
+[2026-12-25T15:01:07Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:01:10Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:02:53Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 103s).
+[2026-12-25T15:02:53Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:02:53Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-03","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":2.829,"p95_ack_ms":3.421,"max_ack_ms":5.661,"duration_sec":29.004,"ledger":"/tmp/producer-rq3-trial-03-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-03","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.902,"ledger":"/tmp/producer-rq3-trial-03-fresh.jsonl"}
+[2026-12-25T15:03:24Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:03:30Z] Waiting 60s post-restoration drain for rq3-trial-03...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-03","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.379,"ledger":"/tmp/consumer-rq3-trial-03.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:04 /home/ubuntu/rq3-evidence/rq3-trial-03/consumer-rq3-trial-03.jsonl
+[2026-12-25T15:04:50Z] Completed rq3-trial-03 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-03).
+
+============================================================
+[2026-12-25T15:04:50Z] Starting rq3-trial-04
+============================================================
+[2026-12-25T15:04:50Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:04:52Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:07:04Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 131s).
+[2026-12-25T15:07:04Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:07:04Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-04","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":2.949,"p95_ack_ms":3.767,"max_ack_ms":5.626,"duration_sec":29.003,"ledger":"/tmp/producer-rq3-trial-04-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-04","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.902,"ledger":"/tmp/producer-rq3-trial-04-fresh.jsonl"}
+[2026-12-25T15:07:36Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:07:41Z] Waiting 60s post-restoration drain for rq3-trial-04...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-04","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.369,"ledger":"/tmp/consumer-rq3-trial-04.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:09 /home/ubuntu/rq3-evidence/rq3-trial-04/consumer-rq3-trial-04.jsonl
+[2026-12-25T15:09:01Z] Completed rq3-trial-04 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-04).
+
+============================================================
+[2026-12-25T15:09:01Z] Starting rq3-trial-05
+============================================================
+[2026-12-25T15:09:02Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:09:04Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:11:23Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 139s).
+[2026-12-25T15:11:23Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:11:23Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-05","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":3.027,"p95_ack_ms":4.790,"max_ack_ms":5.333,"duration_sec":29.004,"ledger":"/tmp/producer-rq3-trial-05-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-05","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.902,"ledger":"/tmp/producer-rq3-trial-05-fresh.jsonl"}
+[2026-12-25T15:11:54Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:11:59Z] Waiting 60s post-restoration drain for rq3-trial-05...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-05","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.379,"ledger":"/tmp/consumer-rq3-trial-05.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:13 /home/ubuntu/rq3-evidence/rq3-trial-05/consumer-rq3-trial-05.jsonl
+[2026-12-25T15:13:19Z] Completed rq3-trial-05 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-05).
+
+============================================================
+[2026-12-25T15:13:19Z] Starting rq3-trial-06
+============================================================
+[2026-12-25T15:13:19Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:13:22Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:15:41Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 139s).
+[2026-12-25T15:15:41Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:15:41Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-06","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":2.904,"p95_ack_ms":4.863,"max_ack_ms":5.700,"duration_sec":29.004,"ledger":"/tmp/producer-rq3-trial-06-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-06","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.903,"ledger":"/tmp/producer-rq3-trial-06-fresh.jsonl"}
+[2026-12-25T15:16:12Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:16:16Z] Waiting 60s post-restoration drain for rq3-trial-06...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-06","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.382,"ledger":"/tmp/consumer-rq3-trial-06.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:17 /home/ubuntu/rq3-evidence/rq3-trial-06/consumer-rq3-trial-06.jsonl
+[2026-12-25T15:17:36Z] Completed rq3-trial-06 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-06).
+
+============================================================
+[2026-12-25T15:17:36Z] Starting rq3-trial-07
+============================================================
+[2026-12-25T15:17:37Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:17:39Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:19:53Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 134s).
+[2026-12-25T15:19:53Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:19:53Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-07","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":3.064,"p95_ack_ms":4.980,"max_ack_ms":6.847,"duration_sec":29.004,"ledger":"/tmp/producer-rq3-trial-07-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-07","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.903,"ledger":"/tmp/producer-rq3-trial-07-fresh.jsonl"}
+[2026-12-25T15:20:25Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:20:30Z] Waiting 60s post-restoration drain for rq3-trial-07...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-07","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.425,"ledger":"/tmp/consumer-rq3-trial-07.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:21 /home/ubuntu/rq3-evidence/rq3-trial-07/consumer-rq3-trial-07.jsonl
+[2026-12-25T15:21:50Z] Completed rq3-trial-07 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-07).
+
+============================================================
+[2026-12-25T15:21:50Z] Starting rq3-trial-08
+============================================================
+[2026-12-25T15:21:50Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:21:53Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:24:01Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 128s).
+[2026-12-25T15:24:01Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:24:01Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-08","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":3.087,"p95_ack_ms":4.554,"max_ack_ms":4.841,"duration_sec":29.003,"ledger":"/tmp/producer-rq3-trial-08-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-08","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.903,"ledger":"/tmp/producer-rq3-trial-08-fresh.jsonl"}
+[2026-12-25T15:24:32Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:24:37Z] Waiting 60s post-restoration drain for rq3-trial-08...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-08","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.530,"ledger":"/tmp/consumer-rq3-trial-08.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:25 /home/ubuntu/rq3-evidence/rq3-trial-08/consumer-rq3-trial-08.jsonl
+[2026-12-25T15:25:58Z] Completed rq3-trial-08 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-08).
+
+============================================================
+[2026-12-25T15:25:58Z] Starting rq3-trial-09
+============================================================
+[2026-12-25T15:25:58Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:26:00Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:28:11Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 129s).
+[2026-12-25T15:28:11Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:28:11Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+tar: removing leading '/' from member names
+tar: removing leading '/' from member names
+{"mode":"producer","role":"warm","run_id":"rq3-trial-09","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":2.869,"p95_ack_ms":4.912,"max_ack_ms":11.340,"duration_sec":29.004,"ledger":"/tmp/producer-rq3-trial-09-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-09","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.902,"ledger":"/tmp/producer-rq3-trial-09-fresh.jsonl"}
+[2026-12-25T15:28:42Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:28:47Z] Waiting 60s post-restoration drain for rq3-trial-09...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-09","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.525,"ledger":"/tmp/consumer-rq3-trial-09.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:30 /home/ubuntu/rq3-evidence/rq3-trial-09/consumer-rq3-trial-09.jsonl
+[2026-12-25T15:30:07Z] Completed rq3-trial-09 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-09).
+
+============================================================
+[2026-12-25T15:30:07Z] Starting rq3-trial-10
+============================================================
+[2026-12-25T15:30:08Z] Initial VIP backends confirmed (>=1).
+[2026-12-25T15:30:10Z] WARM ready. Injecting mesh-only fault on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+[2026-12-25T15:32:22Z] CONFIRMED: 10.11.81.214:9094 has 0 backends (after 132s).
+[2026-12-25T15:32:22Z] Broker NodePort 10.100.2.11:32095 reachable: true
+[2026-12-25T15:32:22Z] Triggering WARM + FRESH streams (30 IDs @ 1000ms)...
+{"mode":"producer","role":"warm","run_id":"rq3-trial-10","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":2.843,"p95_ack_ms":6.327,"max_ack_ms":49.653,"duration_sec":29.003,"ledger":"/tmp/producer-rq3-trial-10-warm.jsonl"}
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-10","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.903,"ledger":"/tmp/producer-rq3-trial-10-fresh.jsonl"}
+[2026-12-25T15:32:53Z] Running restore + 60s drain + validator on Cluster B...
+deployment.apps/clustermesh-apiserver scaled
+Waiting for deployment "clustermesh-apiserver" rollout to finish: 0 of 1 updated replicas are available...
+deployment "clustermesh-apiserver" successfully rolled out
+[2026-12-25T15:32:57Z] Waiting 60s post-restoration drain for rq3-trial-10...
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+{"mode":"consumer","run_id":"rq3-trial-10","topic":"rq3-records","consumed_total":33,"unique_measured_ids":30,"expected_count":0,"duration_sec":19.480,"ledger":"/tmp/consumer-rq3-trial-10.jsonl"}
+tar: removing leading '/' from member names
+-rw-rw-r-- 1 ubuntu ubuntu 9.4K Dec 25 15:34 /home/ubuntu/rq3-evidence/rq3-trial-10/consumer-rq3-trial-10.jsonl
+[2026-12-25T15:34:18Z] Completed rq3-trial-10 (all 4 files saved in /home/ubuntu/rq3-evidence/rq3-trial-10).
+
+=== ALL REQUESTED TRIALS FINISHED (3..10) ===

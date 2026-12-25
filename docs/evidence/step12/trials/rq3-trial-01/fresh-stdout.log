@@ -1,0 +1,1 @@
+{"mode":"producer","role":"fresh","run_id":"rq3-trial-01","topic":"rq3-records","scheduled":30,"submitted":0,"pre_submit_errors":30,"acked":0,"delivery_errors":0,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.903,"ledger":"/tmp/producer-rq3-trial-01-fresh.jsonl"}
