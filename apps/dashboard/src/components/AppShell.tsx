@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/topology", label: "Topology & Preflight" },
   { href: "/run/new", label: "Run Launcher" },
   { href: "/evidence", label: "Evidence Vault" },
+  { href: "/compare", label: "Compare (Step 10)" },
 ];
 
 function NavLinksList({
@@ -102,7 +103,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   ClusterMesh Mission Control
                 </div>
                 <div className="text-[11px] text-slate-400 font-mono">
-                  OCI E4.Flex · out-of-band · Step 6
+                  OCI E4.Flex · out-of-band · Step 10
                 </div>
               </div>
             </Link>
@@ -153,7 +154,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer className="border-t border-slate-900 py-4 text-center text-xs text-slate-500 font-mono">
-        Control plane only — zero dashboard traffic crosses Cluster A ↔ Cluster B datapaths · /compare (Step 10) &amp; /kafka (Step 12) pending
+        Control plane only — zero dashboard traffic crosses Cluster A ↔ Cluster B datapaths · /compare (Step 10) active · /kafka (Step 12) pending
       </footer>
     </div>
   );
