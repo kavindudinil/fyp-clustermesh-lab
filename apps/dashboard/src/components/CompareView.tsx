@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import type {
@@ -41,7 +41,7 @@ const POLICY_ORDER = [
 ];
 
 function fmtNum(v: number | null | undefined, digits = 2): string {
-  if (v === null || v === undefined || Number.isNaN(v)) return "—";
+  if (v === null || v === undefined || Number.isNaN(v)) return "â€”";
   return v.toFixed(digits);
 }
 
@@ -263,7 +263,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="text-xs font-mono uppercase tracking-wider text-sky-400">
-            Step 10 · Empirical Evaluation
+            Step 10 Â· Empirical Evaluation
           </div>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-100">
             RQ1 &amp; RQ2 Policy Comparison
@@ -278,9 +278,9 @@ export function CompareView({ data }: { data: Step10Dataset }) {
         <div className="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-1 text-xs font-medium">
           {(
             [
-              ["overview", "RQ2 Overview (C1–C3)"],
+              ["overview", "RQ2 Overview (C1â€“C3)"],
               ["detail", "Condition Drill-Down"],
-              ["rq1", "RQ1 Matrix (R1–R8)"],
+              ["rq1", "RQ1 Matrix (R1â€“R8)"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -309,13 +309,13 @@ export function CompareView({ data }: { data: Step10Dataset }) {
             {totalRq2Requests.toLocaleString()}
           </div>
           <div className="mt-1 text-xs text-slate-400">
-            {data.conditions.length} conditions × 10 paired outages × 4 policies
+            {data.conditions.length} conditions Ã— 10 paired outages Ã— 4 policies
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
           <div className="text-xs font-mono text-slate-400">
-            Fallback Core Availability
+            Post-Revocation Fallback Avail
           </div>
           <div className="mt-1 text-2xl font-bold font-mono text-emerald-300">
             100.0%
@@ -333,13 +333,13 @@ export function CompareView({ data }: { data: Step10Dataset }) {
           <div className="mt-1 text-2xl font-bold font-mono text-sky-300">
             {c1BypassP50
               ? `${c1BypassP50.mean_diff_a_minus_b.toFixed(2)} ms`
-              : "—"}
+              : "â€”"}
           </div>
           <div className="mt-1 text-xs text-slate-400">
             C1 LAN (C3 WAN:{" "}
             {c3BypassP50
               ? `${c3BypassP50.mean_diff_a_minus_b.toFixed(2)} ms`
-              : "—"}
+              : "â€”"}
             , p = 0.001953)
           </div>
         </div>
@@ -352,7 +352,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
             8 / 8 Cells
           </div>
           <div className="mt-1 text-xs text-slate-400">
-            30s vs 0s TTL × mesh-only vs full-B × remote vs mixed
+            30s vs 0s TTL Ã— mesh-only vs full-B Ã— remote vs mixed
           </div>
         </div>
       </div>
@@ -362,7 +362,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
         <div className="space-y-6">
           <div className="grid gap-4 lg:grid-cols-2">
             <GroupedBarChart
-              title="Core Outage Availability (%) — C1 vs C2 vs C3"
+              title="Core Outage Availability (%) â€” C1 vs C2 vs C3"
               subtitle="Mean paired core-window availability (+2s after ZERO to -4s before 34/34 recovery)"
               conditions={data.conditions}
               getValue={(r) => r.core_avail_mean}
@@ -370,7 +370,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
               maxOverride={100}
             />
             <GroupedBarChart
-              title="Core Outage Median Latency (p50 ms) — C1 vs C2 vs C3"
+              title="Core Outage Median Latency (p50 ms) â€” C1 vs C2 vs C3"
               subtitle="Mean of per-trial core-window p50 latency across all 4 policies"
               conditions={data.conditions}
               getValue={(r) => r.core_p50_mean_ms}
@@ -379,7 +379,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
           </div>
 
           <GroupedBarChart
-            title="Core Outage Tail Latency (Pooled p95 ms) — C1 vs C2 vs C3"
+            title="Core Outage Tail Latency (Pooled p95 ms) â€” C1 vs C2 vs C3"
             subtitle="Pooled p95 latency across all 10 paired outages per condition"
             conditions={data.conditions}
             getValue={(r) => r.core_pooled_p95_ms}
@@ -504,7 +504,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
           {selectedCond.rtt_calibration ? (
             <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4">
               <h3 className="text-xs font-mono uppercase tracking-wider text-sky-300">
-                tc netem RTT Calibration Audit (baseline → calibrated →
+                tc netem RTT Calibration Audit (baseline â†’ calibrated â†’
                 restored)
               </h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-3 font-mono text-xs">
@@ -524,7 +524,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
                         </span>
                       </div>
                       <div className="mt-1 text-slate-400">
-                        HTTP p50: {s.http_total_ms?.p50.toFixed(3) ?? "—"} ms ·
+                        HTTP p50: {s.http_total_ms?.p50.toFixed(3) ?? "â€”"} ms Â·
                         n={s.samples ?? 30}
                       </div>
                     </div>
@@ -597,7 +597,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
           <div className="rounded-xl border border-slate-800 bg-slate-900/70 overflow-hidden">
             <div className="border-b border-slate-800 px-4 py-3">
               <h3 className="text-sm font-semibold text-slate-100">
-                Paired Exact Permutation Tests (n = 10, 2¹⁰ = 1,024 sign-flips)
+                Paired Exact Permutation Tests (n = 10, 2Â¹â° = 1,024 sign-flips)
               </h3>
             </div>
             <div className="overflow-x-auto">
@@ -605,7 +605,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
                 <thead className="border-b border-slate-800 bg-slate-950/60 text-slate-400">
                   <tr>
                     <th className="px-4 py-2.5">Metric</th>
-                    <th className="px-4 py-2.5">Comparison (A − B)</th>
+                    <th className="px-4 py-2.5">Comparison (A âˆ’ B)</th>
                     <th className="px-4 py-2.5">Mean Diff</th>
                     <th className="px-4 py-2.5">95% CI</th>
                     <th className="px-4 py-2.5">Exact p (two-sided)</th>
@@ -621,7 +621,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
                       >
                         <td className="px-4 py-2 text-slate-300">{t.metric}</td>
                         <td className="px-4 py-2 text-slate-100">
-                          {t.policy_a} − {t.policy_b}
+                          {t.policy_a} âˆ’ {t.policy_b}
                         </td>
                         <td className="px-4 py-2 text-slate-100">
                           {t.mean_diff_a_minus_b >= 0 ? "+" : ""}
@@ -663,7 +663,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
             evicts remote backends and collapses{" "}
             <code className="font-mono">mesh-only</code> remote-only services to
             0% (<strong>R1</strong>), while setting{" "}
-            <code className="font-mono">0s</code> pins stale endpoints forever —
+            <code className="font-mono">0s</code> pins stale endpoints forever â€”
             trapping <code className="font-mono">full-B</code> partitions in an
             unbounded 1,000 ms timeout storm even when healthy local pods exist
             (<strong>R6, R8</strong>).
@@ -719,7 +719,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
                     <th className="px-3 py-2.5">Revoked?</th>
                     <th className="px-3 py-2.5">Phase 1 (Grace / Fault)</th>
                     <th className="px-3 py-2.5">Phase 2 (Post-Rev)</th>
-                    <th className="px-3 py-2.5">Errors (P1 → P2)</th>
+                    <th className="px-3 py-2.5">Errors (P1 â†’ P2)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80">
@@ -733,7 +733,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
                       </td>
                       <td className="px-3 py-2 text-slate-300">{r.ttl}</td>
                       <td className="px-3 py-2 text-slate-300">
-                        {r.fault_mode} · {r.layout}
+                        {r.fault_mode} Â· {r.layout}
                       </td>
                       <td className="px-3 py-2">
                         <span
@@ -783,7 +783,7 @@ export function CompareView({ data }: { data: Step10Dataset }) {
                       <td className="px-3 py-2 text-[11px] text-slate-400">
                         {fmtErrors(r.phase1_errors)}
                         {r.phase2_avail_pct !== null
-                          ? ` → ${fmtErrors(r.phase2_errors)}`
+                          ? ` â†’ ${fmtErrors(r.phase2_errors)}`
                           : ""}
                       </td>
                     </tr>
@@ -797,3 +797,4 @@ export function CompareView({ data }: { data: Step10Dataset }) {
     </div>
   );
 }
+
