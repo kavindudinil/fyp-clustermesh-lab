@@ -1,0 +1,1 @@
+{"mode":"producer","role":"warm","run_id":"rehearsal-01","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":30,"delivery_errors":0,"p50_ack_ms":3.006,"p95_ack_ms":7.065,"max_ack_ms":28.993,"duration_sec":29.004,"ledger":"/tmp/producer-rehearsal-01-warm.jsonl"}
