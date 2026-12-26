@@ -1,0 +1,12 @@
+{
+  "run_id": "rq3-trial-04",
+  "revocation_status": "VERIFIED_ZERO",
+  "warm_ready_utc": "2026-12-25T15:04:52Z",
+  "fault_inject_utc": "2026-12-25T15:04:52Z",
+  "revoked_zero_utc": "2026-12-25T15:07:04Z",
+  "trigger_utc": "2026-12-25T15:07:04Z",
+  "streams_done_utc": "2026-12-25T15:07:35Z",
+  "broker_nodeport_reachable": true,
+  "vip": "10.11.81.214:9094",
+  "broker_nodeport": "10.100.2.11:32095"
+}

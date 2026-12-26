@@ -1,0 +1,1 @@
+{"mode":"producer","role":"fresh","run_id":"rehearsal-01","topic":"rq3-records","scheduled":30,"submitted":30,"pre_submit_errors":0,"acked":0,"delivery_errors":30,"p50_ack_ms":0.000,"p95_ack_ms":0.000,"max_ack_ms":0.000,"duration_sec":29.904,"ledger":"/tmp/producer-rehearsal-01-fresh.jsonl"}
