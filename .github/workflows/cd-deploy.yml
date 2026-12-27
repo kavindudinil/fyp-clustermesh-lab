@@ -74,6 +74,15 @@ jobs:
             echo "No fyp-dashboard:${TARGET_TAG} image built for this commit -- skipping."
           fi
 
+      - name: Post-deploy smoke test
+        run: |
+          set -euo pipefail
+          kubectl -n fyp-control rollout status deploy/fyp-orchestrator --timeout=180s
+          kubectl -n fyp-control rollout status deploy/fyp-dashboard --timeout=180s
+          curl -sf http://10.100.1.10:30081/actuator/health
+          echo ""
+          curl -sfI http://10.100.1.10:30080 | head -n 1
+
   deploy-cluster-b:
     name: Deploy to Cluster B
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
