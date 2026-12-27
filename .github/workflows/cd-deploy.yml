@@ -31,6 +31,13 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
+      - name: Sync orchestrator scripts
+        run: |
+          set -euo pipefail
+          mkdir -p /home/ubuntu/fyp-orchestrator/scripts
+          cp infra/scripts/*.sh /home/ubuntu/fyp-orchestrator/scripts/
+          chmod +x /home/ubuntu/fyp-orchestrator/scripts/*.sh
+
       - name: Apply Cluster A manifests
         run: |
           set -euo pipefail
