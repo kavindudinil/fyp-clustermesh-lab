@@ -205,7 +205,9 @@ jobs:
           context: apps/orchestrator
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.meta.outputs.image }}:${{ github.sha }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ github.sha }}
+            ${{ steps.meta.outputs.image }}:latest
           cache-from: type=gha,scope=orchestrator
           cache-to: type=gha,mode=max,scope=orchestrator
       - name: Record digest in job summary
@@ -250,7 +252,9 @@ jobs:
           context: apps/dashboard
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.meta.outputs.image }}:${{ github.sha }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ github.sha }}
+            ${{ steps.meta.outputs.image }}:latest
           cache-from: type=gha,scope=dashboard
           cache-to: type=gha,mode=max,scope=dashboard
       - name: Record digest in job summary
@@ -295,7 +299,9 @@ jobs:
           context: apps/fallback-client
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.meta.outputs.image }}:${{ github.sha }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ github.sha }}
+            ${{ steps.meta.outputs.image }}:latest
           cache-from: type=gha,scope=fallback-client
           cache-to: type=gha,mode=max,scope=fallback-client
       - name: Record digest in job summary
