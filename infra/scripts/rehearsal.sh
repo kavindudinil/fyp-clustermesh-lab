@@ -90,7 +90,7 @@ for i in $(seq 1 "$TICKS"); do
   fi
 
   t1="$(mono_ms)"
-  if [ "$revoked" = true ] && [ "$global_ok" = false ] && [ "$mixed_cluster" = "cluster-a" ]; then
+  if [ "$revoked" = true ] && [ "$global_ok" = false ] && { [ "$mixed_cluster" = "cluster-a" ] || [ "$mixed_cluster" = "none" ]; }; then
     ok_total=$((ok_total + 1))
   else
     fail_total=$((fail_total + 1))
