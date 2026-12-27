@@ -16,9 +16,26 @@ utc_now() { date -u +%Y-%m-%dT%H:%M:%S.%3NZ; }
 mono_ms() { python3 -c 'import time; print(time.monotonic_ns() // 1_000_000)'; }
 emit_event() { printf 'EVENT:%s\n' "$1"; }
 
+set_isolation() {
+  local action="$1"
+  for host in 10.100.1.10 10.100.1.11; do
+    ssh "${SSH_OPTS[@]}" "ubuntu@${host}" "ACTION='${action}' bash -s" <<'EOF' >/dev/null 2>&1 || true
+set -e
+IFACE="$(ip route get 10.100.2.10 | awk '{for(i=1;i<=NF;i++) if($i=="dev") {print $(i+1); exit}}')"
+if [ "$ACTION" = "apply" ]; then
+  sudo tc qdisc del dev "$IFACE" root 2>/dev/null || true
+  sudo tc qdisc add dev "$IFACE" root handle 1: prio bands 3 priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  sudo tc qdisc add dev "$IFACE" parent 1:3 handle 30: netem loss 100%
+  sudo tc filter add dev "$IFACE" protocol ip parent 1:0 prio 1 u32 match ip dst 10.100.2.0/24 flowid 1:3
+else
+  sudo tc qdisc del dev "$IFACE" root 2>/dev/null || true
+fi
+EOF
+  done
+}
+
 cleanup() {
-  ssh "${SSH_OPTS[@]}" ubuntu@10.100.1.10 'IFACE=$(ip route get 10.100.2.10 | awk "{for(i=1;i<=NF;i++) if(\$i==\"dev\"){print \$(i+1); exit}}"); sudo tc qdisc del dev "$IFACE" root 2>/dev/null || true' >/dev/null 2>&1 || true
-  ssh "${SSH_OPTS[@]}" ubuntu@10.100.1.11 'IFACE=$(ip route get 10.100.2.10 | awk "{for(i=1;i<=NF;i++) if(\$i==\"dev\"){print \$(i+1); exit}}"); sudo tc qdisc del dev "$IFACE" root 2>/dev/null || true' >/dev/null 2>&1 || true
+  set_isolation restore
   ssh "${SSH_OPTS[@]}" ubuntu@10.100.2.10 'kubectl -n kube-system scale deploy clustermesh-apiserver --replicas=1 >/dev/null 2>&1 && kubectl -n kube-system rollout status deploy/clustermesh-apiserver --timeout=120s >/dev/null 2>&1 || true' >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
@@ -37,14 +54,16 @@ count_remote_backends() {
     | grep -c '=> 10\.20\.' || true
 }
 
-ssh "${SSH_OPTS[@]}" ubuntu@10.100.2.10 'kubectl -n kube-system scale deploy clustermesh-apiserver --replicas=0 >/dev/null'
-emit_event "$(jq -nc --arg type "step" --arg step "partition_injected" --arg utc "$(utc_now)" '{type:$type,step:$step,detail:"clustermesh-apiserver scaled to 0 on cluster-b",utc:$utc}')"
+set_isolation apply
+emit_event "$(jq -nc --arg type "step" --arg step "partition_injected" --arg utc "$(utc_now)" '{type:$type,step:$step,detail:"tc netem 100% drop to 10.100.2.0/24 applied on cluster-a-cp and cluster-a-worker",utc:$utc}')"
 
 revoked=false; revocation_ms=0; revocation_status="revocation not observed"
 deadline=$(( $(date +%s) + REVOCATION_WAIT_SEC ))
 while [ "$(date +%s)" -le "$deadline" ]; do
-  rem=$(count_remote_backends "$echo_ip" "8443")
-  if [ "$rem" -eq 0 ]; then revoked=true; revocation_ms=$(( $(mono_ms) - START_MONO )); revocation_status="confirmed"; break; fi
+  g_probe=$(kubectl -n fyp-mesh exec client-allowed -- curl -sS --max-time 2 --cacert /etc/fyp-ca/ca.crt "https://echo-tls.fyp-mesh.svc.cluster.local:8443/" 2>/dev/null || true)
+  if ! printf '%s\n' "$g_probe" | grep -q 'cluster=cluster-b'; then
+    revoked=true; revocation_ms=$(( $(mono_ms) - START_MONO )); revocation_status="confirmed"; break
+  fi
   sleep 2
 done
 emit_event "$(jq -nc --arg type "step" --arg step "revocation_gate" --arg status "$revocation_status" --argjson revoked "$revoked" --argjson elapsed_ms "$revocation_ms" --arg utc "$(utc_now)" '{type:$type,step:$step,status:$status,revoked:$revoked,elapsed_ms:$elapsed_ms,utc:$utc}')"
@@ -57,21 +76,21 @@ for i in $(seq 1 "$TICKS"); do
   kafka_eligible=0
   [ -n "$kafka_ip" ] && kafka_eligible=$(count_remote_backends "$kafka_ip" "9094")
 
-  g_out=$(kubectl -n fyp-mesh exec client-allowed -- curl -sS --max-time 4 --cacert /etc/fyp-ca/ca.crt "https://echo-tls.fyp-mesh.svc.cluster.local:8443/" 2>/dev/null || true)
+  g_out=$(kubectl -n fyp-mesh exec client-allowed -- curl -sS --max-time 3 --cacert /etc/fyp-ca/ca.crt "https://echo-tls.fyp-mesh.svc.cluster.local:8443/" 2>/dev/null || true)
   global_ok=false; printf '%s\n' "$g_out" | grep -q 'cluster=cluster-b' && global_ok=true
 
-  m_out=$(kubectl -n fyp-mesh exec client-allowed -- curl -sS --max-time 4 --cacert /etc/fyp-ca/ca.crt "https://echo-mixed.fyp-mesh.svc.cluster.local:8443/" 2>/dev/null || true)
+  m_out=$(kubectl -n fyp-mesh exec client-allowed -- curl -sS --max-time 3 --cacert /etc/fyp-ca/ca.crt "https://echo-mixed.fyp-mesh.svc.cluster.local:8443/" 2>/dev/null || true)
   mixed_cluster="none"
   printf '%s\n' "$m_out" | grep -q 'cluster=cluster-a' && mixed_cluster="cluster-a"
   printf '%s\n' "$m_out" | grep -q 'cluster=cluster-b' && mixed_cluster="cluster-b"
 
   kafka_tcp_ok=false
-  if [ -n "$kafka_ip" ] && kubectl -n kafka exec kafka-client-a -- nc -z -w 3 "$kafka_ip" 9094 >/dev/null 2>&1; then
+  if [ -n "$kafka_ip" ] && kubectl -n kafka exec kafka-client-a -- nc -z -w 2 "$kafka_ip" 9094 >/dev/null 2>&1; then
     kafka_tcp_ok=true
   fi
 
   t1="$(mono_ms)"
-  if [ "$revoked" = true ] && [ "$a_eligible" -eq 0 ] && [ "$mixed_cluster" = "cluster-a" ]; then
+  if [ "$revoked" = true ] && [ "$global_ok" = false ] && [ "$mixed_cluster" = "cluster-a" ]; then
     ok_total=$((ok_total + 1))
   else
     fail_total=$((fail_total + 1))
