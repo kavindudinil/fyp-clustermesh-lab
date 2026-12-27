@@ -18,6 +18,11 @@ spec:
       labels:
         app: fyp-orchestrator
     spec:
+      nodeName: cluster-a-cp
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
       containers:
         - name: orchestrator
           image: ghcr.io/kavindudinil/fyp-orchestrator:latest
@@ -27,6 +32,34 @@ spec:
           env:
             - name: SERVER_ADDRESS
               value: "0.0.0.0"
+            - name: HOME
+              value: "/home/ubuntu"
+            - name: KUBECONFIG
+              value: "/home/ubuntu/.kube/config"
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Duser.home=/home/ubuntu"
+          volumeMounts:
+            - name: kubectl-bin
+              mountPath: /usr/local/bin/kubectl
+              readOnly: true
+            - name: cilium-bin
+              mountPath: /usr/local/bin/cilium
+              readOnly: true
+            - name: host-home
+              mountPath: /home/ubuntu
+      volumes:
+        - name: kubectl-bin
+          hostPath:
+            path: /usr/bin/kubectl
+            type: File
+        - name: cilium-bin
+          hostPath:
+            path: /usr/local/bin/cilium
+            type: File
+        - name: host-home
+          hostPath:
+            path: /home/ubuntu
+            type: Directory
 ---
 apiVersion: v1
 kind: Service
