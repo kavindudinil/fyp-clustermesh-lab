@@ -1,0 +1,97 @@
+name: CD Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Commit SHA tag to roll out (defaults to current HEAD SHA)"
+        required: false
+        default: ""
+
+concurrency:
+  group: cd-deploy-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy-cluster-a:
+    name: Deploy to Cluster A
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: [self-hosted, cluster-a]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Apply Cluster A manifests
+        run: |
+          set -euo pipefail
+          [ -d infra/k8s/cluster-a ] && kubectl apply -f infra/k8s/cluster-a/
+          [ -d workloads/kafka/cluster-a ] && kubectl apply -f workloads/kafka/cluster-a/
+
+      - name: Roll out newly built images
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ inputs.image_tag || github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          OWNER_LOWER="$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')"
+
+          has_image() {
+            local pkg="$1"
+            local token
+            token=$(curl -fsSL -u "x:${GH_TOKEN}" \
+              "https://ghcr.io/token?service=ghcr.io&scope=repository:${OWNER_LOWER}/${pkg}:pull" \
+              | grep -oE '"token":"[^"]+"' | cut -d'"' -f4)
+            curl -fsI \
+              -H "Authorization: Bearer ${token}" \
+              -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
+              "https://ghcr.io/v2/${OWNER_LOWER}/${pkg}/manifests/${TARGET_TAG}" >/dev/null 2>&1
+          }
+
+          if has_image "fyp-orchestrator"; then
+            kubectl -n fyp-control set image deploy/fyp-orchestrator \
+              orchestrator="ghcr.io/${OWNER_LOWER}/fyp-orchestrator:${TARGET_TAG}"
+            kubectl -n fyp-control rollout status deploy/fyp-orchestrator --timeout=180s
+          else
+            echo "No fyp-orchestrator:${TARGET_TAG} image built for this commit -- skipping."
+          fi
+
+          if has_image "fyp-dashboard"; then
+            kubectl -n fyp-control set image deploy/fyp-dashboard \
+              dashboard="ghcr.io/${OWNER_LOWER}/fyp-dashboard:${TARGET_TAG}"
+            kubectl -n fyp-control rollout status deploy/fyp-dashboard --timeout=180s
+          else
+            echo "No fyp-dashboard:${TARGET_TAG} image built for this commit -- skipping."
+          fi
+
+  deploy-cluster-b:
+    name: Deploy to Cluster B
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: [self-hosted, cluster-b]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Apply Cluster B manifests
+        run: |
+          set -euo pipefail
+          [ -d infra/k8s/cluster-b ] && kubectl apply -f infra/k8s/cluster-b/
+          [ -d workloads/kafka/cluster-b ] && kubectl apply -f workloads/kafka/cluster-b/
+
+      - name: Verify Cluster B workloads
+        run: |
+          set -euo pipefail
+          kubectl -n fyp-mesh get deploy
+          kubectl -n kafka get pods
