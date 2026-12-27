@@ -10,6 +10,8 @@ metadata:
   namespace: fyp-control
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: fyp-orchestrator
@@ -19,6 +21,8 @@ spec:
         app: fyp-orchestrator
     spec:
       nodeName: cluster-a-cp
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
@@ -27,6 +31,7 @@ spec:
         - name: orchestrator
           image: ghcr.io/kavindudinil/fyp-orchestrator:latest
           imagePullPolicy: Always
+          workingDir: /home/ubuntu/fyp-orchestrator
           ports:
             - containerPort: 8080
           env:
