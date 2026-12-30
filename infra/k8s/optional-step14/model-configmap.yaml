@@ -1,0 +1,281 @@
+apiVersion: v1
+data:
+  model-weights.json: |
+    {
+      "schema_version": "step14-logreg-v2-no-age",
+      "model_type": "logistic_regression",
+      "created_utc": "2026-12-28T11:08:53Z",
+      "regularization_C": 1.0,
+      "alpha_ewma": 0.35,
+      "threshold": 0.5,
+      "feature_order": [
+        "native_is_connect_refused",
+        "native_latency_ms",
+        "remaining_budget_ratio",
+        "snapshot_age_s",
+        "native_fail_streak",
+        "fb_recent_fail_rate",
+        "fb_consec_fail_streak"
+      ],
+      "raw_weights": [
+        0.0,
+        -0.0005099260288251628,
+        0.5099260288237938,
+        0.0,
+        0.050251364264991896,
+        -5.338788340239053,
+        -0.4672795401807631
+      ],
+      "raw_bias": 1.753348668302667,
+      "standardized_weights": [
+        0.0,
+        -0.001224135890775248,
+        0.0012241358907719622,
+        0.0,
+        0.7387296487908102,
+        -2.3760742596941937,
+        -2.066100619309281
+      ],
+      "standardized_bias": 1.4516195573866326,
+      "scaler_mean": [
+        1.0,
+        4.695213235294122,
+        0.9953047867647065,
+        200.92597205882356,
+        40.99264705882353,
+        0.2930636927953506,
+        2.786764705882353
+      ],
+      "scaler_scale": [
+        0.0,
+        2.4006146412952862,
+        0.002400614641295287,
+        35.21400556593568,
+        14.700688421019775,
+        0.44505871150303106,
+        4.421551644461144
+      ],
+      "zero_variance_features": [
+        "native_is_connect_refused"
+      ],
+      "n_samples": 680,
+      "class_counts": {
+        "y1": 475,
+        "y0": 205
+      },
+      "training_episodes": [
+        {
+          "episode_id": "train-churn-01",
+          "mode": "churn",
+          "n_fb": 160,
+          "y1": 155,
+          "y0": 5,
+          "start_utc": "2026-12-28T09:08:49.560Z",
+          "revoked_utc": "2026-12-28T09:11:18.431Z",
+          "end_utc": "2026-12-28T09:12:50.456Z"
+        },
+        {
+          "episode_id": "train-fullb-01",
+          "mode": "fullb",
+          "n_fb": 100,
+          "y1": 0,
+          "y0": 100,
+          "start_utc": "2026-12-28T09:14:02.909Z",
+          "revoked_utc": "2026-12-28T09:16:31.840Z",
+          "end_utc": "2026-12-28T09:19:03.022Z"
+        },
+        {
+          "episode_id": "train-fullb-02",
+          "mode": "fullb",
+          "n_fb": 100,
+          "y1": 0,
+          "y0": 100,
+          "start_utc": "2026-12-28T09:19:27.720Z",
+          "revoked_utc": "2026-12-28T09:21:55.906Z",
+          "end_utc": "2026-12-28T09:24:26.911Z"
+        },
+        {
+          "episode_id": "train-mesh-01",
+          "mode": "mesh",
+          "n_fb": 160,
+          "y1": 160,
+          "y0": 0,
+          "start_utc": "2026-12-28T08:58:45.957Z",
+          "revoked_utc": "2026-12-28T09:01:18.983Z",
+          "end_utc": "2026-12-28T09:02:40.347Z"
+        },
+        {
+          "episode_id": "train-mesh-02",
+          "mode": "mesh",
+          "n_fb": 160,
+          "y1": 160,
+          "y0": 0,
+          "start_utc": "2026-12-28T09:04:58.195Z",
+          "revoked_utc": "2026-12-28T09:07:17.410Z",
+          "end_utc": "2026-12-28T09:08:38.770Z"
+        }
+      ],
+      "loeo_cv_metrics": {
+        "accuracy": 0.986765,
+        "precision": 0.981405,
+        "recall": 1.0,
+        "f1": 0.990615,
+        "log_loss": 0.068732,
+        "roc_auc": 0.981299,
+        "confusion_matrix": {
+          "tn": 196,
+          "fp": 9,
+          "fn": 0,
+          "tp": 475
+        },
+        "per_episode": [
+          {
+            "episode_id": "train-churn-01",
+            "n": 160,
+            "accuracy": 0.96875,
+            "fp": 5,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-fullb-01",
+            "n": 100,
+            "accuracy": 0.98,
+            "fp": 2,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-fullb-02",
+            "n": 100,
+            "accuracy": 0.98,
+            "fp": 2,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-mesh-01",
+            "n": 160,
+            "accuracy": 1.0,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-mesh-02",
+            "n": 160,
+            "accuracy": 1.0,
+            "fp": 0,
+            "fn": 0
+          }
+        ]
+      },
+      "loeo_cv_ablation_no_snapshot_age": {
+        "accuracy": 0.986765,
+        "precision": 0.981405,
+        "recall": 1.0,
+        "f1": 0.990615,
+        "log_loss": 0.070309,
+        "roc_auc": 0.980221,
+        "confusion_matrix": {
+          "tn": 196,
+          "fp": 9,
+          "fn": 0,
+          "tp": 475
+        },
+        "per_episode": [
+          {
+            "episode_id": "train-churn-01",
+            "n": 160,
+            "accuracy": 0.96875,
+            "fp": 5,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-fullb-01",
+            "n": 100,
+            "accuracy": 0.98,
+            "fp": 2,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-fullb-02",
+            "n": 100,
+            "accuracy": 0.98,
+            "fp": 2,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-mesh-01",
+            "n": 160,
+            "accuracy": 1.0,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-mesh-02",
+            "n": 160,
+            "accuracy": 1.0,
+            "fp": 0,
+            "fn": 0
+          }
+        ]
+      },
+      "full_fit_verification_max_diff": 2.220446049250313e-16,
+      "excluded_from_fit": [
+        "snapshot_age_s"
+      ],
+      "deployed_cv_metrics": {
+        "accuracy": 0.986765,
+        "precision": 0.981405,
+        "recall": 1.0,
+        "f1": 0.990615,
+        "log_loss": 0.070309,
+        "roc_auc": 0.980221,
+        "confusion_matrix": {
+          "tn": 196,
+          "fp": 9,
+          "fn": 0,
+          "tp": 475
+        },
+        "per_episode": [
+          {
+            "episode_id": "train-churn-01",
+            "n": 160,
+            "accuracy": 0.96875,
+            "fp": 5,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-fullb-01",
+            "n": 100,
+            "accuracy": 0.98,
+            "fp": 2,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-fullb-02",
+            "n": 100,
+            "accuracy": 0.98,
+            "fp": 2,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-mesh-01",
+            "n": 160,
+            "accuracy": 1.0,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "episode_id": "train-mesh-02",
+            "n": 160,
+            "accuracy": 1.0,
+            "fp": 0,
+            "fn": 0
+          }
+        ]
+      }
+    }
+kind: ConfigMap
+metadata:
+  labels:
+    fyp-extension: step14-optional
+  name: step14-logreg-model
+  namespace: fyp-mesh

@@ -42,6 +42,10 @@ jobs:
         run: |
           set -euo pipefail
           [ -d infra/k8s/cluster-a ] && kubectl apply -f infra/k8s/cluster-a/
+          if [ -d infra/k8s/optional-step14 ]; then
+            kubectl -n fyp-mesh delete pod client-step15-ml --ignore-not-found=true
+            kubectl apply -f infra/k8s/optional-step14/
+          fi
           [ -d workloads/kafka/cluster-a ] && kubectl apply -f workloads/kafka/cluster-a/
 
       - name: Roll out newly built images
@@ -81,6 +85,14 @@ jobs:
             echo "No fyp-dashboard:${TARGET_TAG} image built for this commit -- skipping."
           fi
 
+          if has_image "fyp-fallback-client" && kubectl -n fyp-mesh get deploy client-step15-ml >/dev/null 2>&1; then
+            kubectl -n fyp-mesh set image deploy/client-step15-ml \
+              fallback-client="ghcr.io/${OWNER_LOWER}/fyp-fallback-client:${TARGET_TAG}"
+            kubectl -n fyp-mesh rollout status deploy/client-step15-ml --timeout=180s
+          else
+            echo "No fyp-fallback-client:${TARGET_TAG} image built for this commit -- skipping."
+          fi
+
       - name: Post-deploy smoke test
         run: |
           set -euo pipefail
@@ -89,6 +101,15 @@ jobs:
           curl -sf http://10.100.1.10:30081/actuator/health
           echo ""
           curl -sfI http://10.100.1.10:30080 | head -n 1
+          if kubectl -n fyp-mesh get deploy client-step15-ml >/dev/null 2>&1; then
+            kubectl -n fyp-mesh rollout status deploy/client-step15-ml --timeout=180s
+            kubectl -n fyp-mesh exec deploy/client-step15-ml -- /usr/local/bin/fallback-client \
+              --run-id cd-smoke-ml-gate --policy ml-gate \
+              --target-url https://echo-tls.fyp-mesh.svc.cluster.local:8443/ \
+              --ca-file /etc/fyp-ca/ca.crt \
+              --model-file /etc/fyp-model/model-weights.json \
+              --count 1 --interval 100ms
+          fi
 
   deploy-cluster-b:
     name: Deploy to Cluster B

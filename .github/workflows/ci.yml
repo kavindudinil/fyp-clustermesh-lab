@@ -60,7 +60,7 @@ jobs:
             orch=false; dash=false; fb=false; infra=false
             printf '%s\n' "$CHANGED" | grep -q '^apps/orchestrator/' && [ -f apps/orchestrator/pom.xml ] && orch=true
             printf '%s\n' "$CHANGED" | grep -q '^apps/dashboard/' && [ -f apps/dashboard/package.json ] && dash=true
-            printf '%s\n' "$CHANGED" | grep -q '^apps/fallback-client/' && [ -f apps/fallback-client/go.mod ] && fb=true
+            printf '%s\n' "$CHANGED" | grep -Eq '^(apps/fallback-client|ml/step14)/' && [ -f apps/fallback-client/go.mod ] && fb=true
             printf '%s\n' "$CHANGED" | grep -Eq '^(infra|scripts)/' && infra=true
           fi
 

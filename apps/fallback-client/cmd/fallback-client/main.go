@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 "context"
@@ -61,6 +61,19 @@ ac := policy.NewActiveCheck(cfg, pool, store, "")
 ac.Start(ctx)
 defer ac.Close()
 runner = ac
+case config.PolicyMLGate:
+model, err := policy.LoadMLModel(cfg.ModelFile)
+if err != nil {
+fmt.Fprintf(os.Stderr, "model error: %v\n", err)
+os.Exit(2)
+}
+store := snapshot.NewStore(cfg.SnapshotFile, targetPort(cfg.TargetURL), cfg.SnapshotTTL, cfg.QuarantineTTL)
+_ = store.Refresh()
+runner = policy.NewMLGate(cfg, pool, store, model, "")
+case config.PolicyCircuitBreaker:
+store := snapshot.NewStore(cfg.SnapshotFile, targetPort(cfg.TargetURL), cfg.SnapshotTTL, cfg.QuarantineTTL)
+_ = store.Refresh()
+runner = policy.NewCircuitBreaker(cfg, pool, store, "")
 default:
 fmt.Fprintf(os.Stderr, "unsupported policy %q\n", cfg.Policy)
 os.Exit(2)
