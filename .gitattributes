@@ -1,0 +1,3 @@
+docs/evidence/** -text
+docs/evidence/step12/rq3-summary.json text eol=crlf
+docs/evidence/step12/**/reconciliation-*.json text eol=crlf
