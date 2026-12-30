@@ -96,6 +96,30 @@ func DoAttempt(
 	return rec, parseEchoBody(string(rawBody))
 }
 
+// doAttemptLimited executes DoAttempt with an optional per-attempt timeout inside parent.
+// When limit <= 0, behavior is identical to DoAttempt.
+// When the per-attempt limit expires while parent still has budget, ErrorClass becomes "attempt_timeout".
+func doAttemptLimited(
+	parent context.Context,
+	limit time.Duration,
+	client *http.Client,
+	targetURL string,
+	pathLabel string,
+	dialTarget string,
+	attemptNum int,
+) (logger.AttemptRecord, map[string]string) {
+	if limit <= 0 {
+		return DoAttempt(parent, client, targetURL, pathLabel, dialTarget, attemptNum)
+	}
+	ctx, cancel := context.WithTimeout(parent, limit)
+	defer cancel()
+	att, fields := DoAttempt(ctx, client, targetURL, pathLabel, dialTarget, attemptNum)
+	if att.ErrorClass == "deadline_exceeded" && parent.Err() == nil {
+		att.ErrorClass = "attempt_timeout"
+	}
+	return att, fields
+}
+
 // NativeSingle sends exactly one request to the native Global Service VIP within the shared deadline.
 type NativeSingle struct {
 	cfg          config.Config

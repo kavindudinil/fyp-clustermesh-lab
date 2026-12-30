@@ -54,7 +54,7 @@ func (c *CachedRetry) clientForDirect(addr string) *http.Client {
 // Fail closed on TLS identity/CA errors or expired deadlines; only transport/5xx native failures trigger fallback.
 func isFallbackEligible(errClass string, httpStatus int) bool {
 	switch errClass {
-	case "connect_refused", "connect_timeout", "network_unreachable", "transport_error":
+	case "connect_refused", "connect_timeout", "network_unreachable", "transport_error", "attempt_timeout":
 		return true
 	case "http_status_error":
 		return httpStatus >= 500
@@ -76,7 +76,7 @@ func (c *CachedRetry) Execute(parentCtx context.Context, seq int) logger.Request
 	attempts := make([]logger.AttemptRecord, 0, 1+c.cfg.MaxFallbackAttempts)
 
 	// Attempt 1: Native Global Service VIP path.
-	nativeAttempt, fields := DoAttempt(ctx, c.nativeClient, c.cfg.TargetURL, "native", c.nativeLabel, 1)
+	nativeAttempt, fields := doAttemptLimited(ctx, c.cfg.AttemptTimeout, c.nativeClient, c.cfg.TargetURL, "native", c.nativeLabel, 1)
 	attempts = append(attempts, nativeAttempt)
 
 	rec := logger.RequestRecord{
@@ -130,7 +130,7 @@ func (c *CachedRetry) Execute(parentCtx context.Context, seq int) logger.Request
 					break
 				}
 				rec.FallbackUsed = true
-				fbAttempt, fbFields := DoAttempt(ctx, c.clientForDirect(addr), c.cfg.TargetURL, "fallback", addr, idx+2)
+				fbAttempt, fbFields := doAttemptLimited(ctx, c.cfg.AttemptTimeout, c.clientForDirect(addr), c.cfg.TargetURL, "fallback", addr, idx+2)
 				attempts = append(attempts, fbAttempt)
 				lastAttempt = fbAttempt
 

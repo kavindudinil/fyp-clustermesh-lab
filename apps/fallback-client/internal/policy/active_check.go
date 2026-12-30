@@ -23,6 +23,7 @@ type ActiveCheck struct {
 	nativeClient  *http.Client
 	nativeLabel   string
 	nativeHealthy atomic.Bool
+	directProbes  atomic.Int64
 
 	mu            sync.Mutex
 	directClients map[string]*http.Client
@@ -75,6 +76,10 @@ func (a *ActiveCheck) Start(parentCtx context.Context) {
 	}()
 }
 
+func (a *ActiveCheck) DirectProbeCount() int64 {
+	return a.directProbes.Load()
+}
+
 func (a *ActiveCheck) Close() {
 	if a.probeCancel != nil {
 		a.probeCancel()
@@ -102,7 +107,7 @@ func (a *ActiveCheck) ProbeOnce(parentCtx context.Context) {
 	if a.store == nil {
 		return
 	}
-	endpoints := a.store.AllEndpoints()
+	endpoints := a.store.SelectProbeTargets(a.cfg.ProbeMaxEndpoints)
 	if len(endpoints) == 0 {
 		return
 	}
@@ -124,6 +129,7 @@ func (a *ActiveCheck) ProbeOnce(parentCtx context.Context) {
 			defer wg.Done()
 			defer func() { <-sem }()
 			eCtx, eCancel := context.WithTimeout(parentCtx, probeTimeout)
+			a.directProbes.Add(1)
 			att, _ := DoAttempt(eCtx, a.clientForDirect(addr), a.cfg.TargetURL, "probe-direct", addr, 1)
 			eCancel()
 			if att.OK {
