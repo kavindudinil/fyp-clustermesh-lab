@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-step15-ml
+  namespace: fyp-mesh
+  labels:
+    access: allowed
+    app: client-step15-ml
+    cluster: cluster-a
+    role: client
+    fyp-extension: step14-optional
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client-step15-ml
+  template:
+    metadata:
+      labels:
+        access: allowed
+        app: client-step15-ml
+        cluster: cluster-a
+        role: client
+        fyp-extension: step14-optional
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: cluster-a-worker
+      containers:
+        - name: fallback-client
+          image: ghcr.io/kavindudinil/fyp-fallback-client:latest
+          imagePullPolicy: Always
+          command:
+            - sh
+            - -c
+            - while true; do sleep 3600; done
+          volumeMounts:
+            - name: fyp-ca
+              mountPath: /etc/fyp-ca
+              readOnly: true
+            - name: fyp-model
+              mountPath: /etc/fyp-model
+              readOnly: true
+      volumes:
+        - name: fyp-ca
+          configMap:
+            name: fyp-ca-cert
+        - name: fyp-model
+          configMap:
+            name: step14-logreg-model

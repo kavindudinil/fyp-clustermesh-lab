@@ -1,4 +1,4 @@
-﻿package logger
+package logger
 
 import (
 "encoding/json"
@@ -8,7 +8,7 @@ import (
 
 type AttemptRecord struct {
 Attempt     int     `json:"attempt"`
-Path        string  `json:"path"` // "native" | "fallback"
+Path        string  `json:"path"`
 DialTarget  string  `json:"dial_target"`
 StartedUTC  string  `json:"started_utc"`
 LatencyMS   float64 `json:"latency_ms"`
@@ -33,9 +33,13 @@ FinishedUTC        string          `json:"finished_utc"`
 LatencyMS          float64         `json:"latency_ms"`
 DeadlineMS         int64           `json:"deadline_ms"`
 Success            bool            `json:"success"`
-PathUsed           string          `json:"path_used"` // "native" | "fallback" | "none"
+PathUsed           string          `json:"path_used"`
 FallbackUsed       bool            `json:"fallback_used"`
 FallbackSkipReason string          `json:"fallback_skip_reason,omitempty"`
+GateDecision       string          `json:"gate_decision,omitempty"`
+MLProb             *float64        `json:"ml_prob,omitempty"`
+MLLogit            *float64        `json:"ml_logit,omitempty"`
+GateLatencyUS      int64           `json:"gate_latency_us,omitempty"`
 SnapshotFrozen     bool            `json:"snapshot_frozen,omitempty"`
 SnapshotAgeMS      int64           `json:"snapshot_age_ms,omitempty"`
 AttemptCount       int             `json:"attempt_count"`
