@@ -48,7 +48,7 @@ func (n *NativeRetry) Execute(parentCtx context.Context, seq int) logger.Request
 			}
 		}
 
-		att, fields := DoAttempt(ctx, n.nativeClient, n.cfg.TargetURL, "native", n.dialLabel, attemptNum)
+		att, fields := doAttemptLimited(ctx, n.cfg.AttemptTimeout, n.nativeClient, n.cfg.TargetURL, "native", n.dialLabel, attemptNum)
 		attempts = append(attempts, att)
 		lastAttempt = att
 
