@@ -1,0 +1,5 @@
+cell_30s,cell_0s,condition,n_30s,n_0s,diff_30s_minus_0s_pct,ci95_lo_pct,ci95_hi_pct,p_raw,p_holm
+R1,R5,"mesh-only, remote-only",10,10,-58.0843,-62.4986,-53.0781,0.000011,0.000043
+R2,R6,"full-B, remote-only",10,10,0.0000,0.0000,0.0000,1.000000,1.000000
+R3,R7,"mesh-only, mixed",10,10,0.0600,0.0000,0.1801,1.000000,1.000000
+R4,R8,"full-B, mixed",10,10,23.4025,19.8428,26.9136,0.000011,0.000043

@@ -1,0 +1,4 @@
+subject=CN = echo-tls.fyp-mesh.svc.cluster.local
+issuer=CN = rogue-ca
+X509v3 Subject Alternative Name: 
+    DNS:echo-tls.fyp-mesh.svc.cluster.local

@@ -1,0 +1,1 @@
+{"captured_utc": "2026-12-31T20:15:38.910Z", "svc": "echo-tls", "vip": "10.11.188.28", "state": "REMOTE_REVOKED", "local_count": 0, "remote_count": 0, "total_count": 0, "endpoints": []}
